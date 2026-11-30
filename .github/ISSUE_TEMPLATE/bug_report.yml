@@ -1,0 +1,98 @@
+name: Bug report
+description: Report incorrect methodology, an invalid standard reference, or broken skill behaviour.
+title: "[BUG] "
+labels:
+  - bug
+assignees:
+  - RBraga01
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Quality-Engineering-Skills.
+        Provide a specific, reproducible report. **Empty bug reports cannot be investigated.**
+        For general questions or new ideas, please select the appropriate issue type instead.
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: Affected skill or file
+      description: Identify the file path, skill name, or component. If no file is known, name the affected feature.
+      placeholder: "e.g. skills/planning/ppap/SKILL.md"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: bug-category
+    attributes:
+      label: Problem category
+      description: Choose the category that best matches the problem.
+      options:
+        - Incorrect methodology or standard reference
+        - Broken skill behaviour or unexpected output
+        - Incorrect formula, rating table, or calculation
+        - Documentation or example error
+        - Other bug
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Describe the specific error and its impact.
+      placeholder: "Explain what happens and why it is incorrect."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce or locate the problem
+      description: Provide a minimal sequence, input/prompt, or exact document section where the error appears.
+      placeholder: |
+        1. Open ...
+        2. Run/use ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-result
+    attributes:
+      label: Actual result
+      description: Show the incorrect value, response, clause, or behaviour (redact confidential data).
+      placeholder: "The skill currently says / returns ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-result
+    attributes:
+      label: Expected result
+      description: Explain what the correct value, response, or behaviour should be.
+      placeholder: "It should instead say / return ..."
+    validations:
+      required: true
+
+  - type: input
+    id: standard-edition
+    attributes:
+      label: Standard and edition (if applicable)
+      description: Required for a useful methodology assessment when a standard is involved; otherwise leave blank.
+      placeholder: "e.g. AIAG-VDA FMEA 2019, IATF 16949:2016, VDA 6.3:2023"
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence (if applicable)
+      description: Cite the clause/table/section, provide a minimal non-confidential example, or attach screenshots. Avoid sharing copyrighted standards or proprietary documents.
+      placeholder: "Clause or table reference, example input/output, screenshot ..."
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Submission checklist
+      options:
+        - label: I have provided enough information to identify and investigate this issue, without disclosing confidential information.
+          required: true
