@@ -1,0 +1,110 @@
+name: Skill submission proposal
+description: Propose a new quality-engineering skill before contributing it through a pull request.
+title: "[SKILL] "
+labels:
+  - proposal
+assignees:
+  - RBraga01
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Propose a skill
+        Describe the methodology gap and the practical value of your proposal.
+        This is a **proposal**, not a completed skill submission. You do not need a finished implementation or a `/skill-auditor` score at this stage.
+
+        Before opening a pull request, read [CONTRIBUTING.md](../../CONTRIBUTING.md). Submitted implementations are expected to follow the skill format, include accurate methodological references and score **at least 9/10** with `/skill-auditor`.
+
+  - type: input
+    id: skill-name
+    attributes:
+      label: Proposed skill name
+      description: Use a short descriptive name in lowercase with hyphens.
+      placeholder: "e.g. haccp-analysis, as9100-audit, aql-sampling"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      description: Select the primary domain for the proposed skill.
+      options:
+        - problem-solving
+        - risk-analysis
+        - planning
+        - measurement
+        - documentation
+        - audit
+        - supplier-quality
+        - statistics
+        - agents
+        - other / new domain
+    validations:
+      required: true
+
+  - type: textarea
+    id: gap
+    attributes:
+      label: Gap or problem this skill would address
+      description: Describe a specific limitation in current workflows or existing skills.
+      placeholder: "Today, a quality engineer or AI agent cannot reliably ... because ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Intended workflow and outputs
+      description: Explain what the skill would do, its inputs, main steps, and expected outputs.
+      placeholder: |
+        Inputs:
+        Workflow:
+        Outputs:
+        Validation / success criteria:
+    validations:
+      required: true
+
+  - type: textarea
+    id: standards
+    attributes:
+      label: Standards and editions (if applicable)
+      description: List the methodology standards, publication years/editions and relevant clauses if known. Write "Not applicable" for non-standard-based proposals.
+      placeholder: "e.g. AIAG-VDA FMEA Handbook (2019), ISO 9001:2015 clause 10.2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: experience
+    attributes:
+      label: Relevant domain background or practical use case
+      description: Describe your role, industry, relevant experience, or a real-world scenario motivating the proposal. Personal details are not required.
+      placeholder: "e.g. Supplier quality in electronics; recurring issue with ..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Estimated implementation scope
+      options:
+        - Skill only (SKILL.md)
+        - Skill + references or assets
+        - Skill + interactive agent
+        - Not yet determined
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References or examples (optional)
+      description: Link public references or provide non-confidential examples. Do not upload proprietary standard texts or customer data.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Confirmation
+      options:
+        - label: This is a proposed capability or improvement; I have described its practical value and avoided confidential information.
+          required: true
